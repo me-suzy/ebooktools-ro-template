@@ -1,0 +1,71 @@
+**EbookTools RO** este un template Word (.dotm) pentru curățarea și corectarea fișierelor ebook/OCR în limba română.
+
+Include un formular principal care se poate deschide din butonul adăugat în Quick Access Toolbar din Word. Din acest formular poți importa/deschide un document, apoi lucra direct pe fișierul importat cu unelte pentru:
+
+- curățare artefacte OCR;
+- reparare paragrafe false;
+- corectare legături OCR;
+- adăugare/reparare diacritice românești;
+- reparare cuvinte rupte;
+- finalizare completă a documentului;
+- corectare AI locală cu Qwen/Ollama;
+- adăugare cuvinte în dicționarul personalizat.
+
+Fisierul Template este EbookTools_v7.dotm
+
+Combinații de taste:
+----------------
+
+- Ctrl+Shift+F10: arată/ascunde formularul principal EbookTools.
+
+- Ctrl+Alt+Q pe un cuvânt selectat: deschide formularul „Adaugă cuvânt în DEX” și pune automat selecția în câmpul „Cuvânt FĂRĂ diacritice”. Este acelasi lucru cu apasarea butonului "Adaugare cuvant in Dex"
+
+
+Butonul Corectare AI (Qwen Local) face corecturi sumare, trebuie sa instalezi Qwen instalat local. https://qwen.ai/download
+----------------
+Pentru corectare serioasă OCR/limba română ai avea nevoie de ceva gen:
+
+qwen mai mare, ideal 14B/32B dacă îl poți rula;
+deepseek-r1:32b sau mai mare pentru analiză mai atentă;
+llama3.3:70b pentru calitate foarte bună, dar cere mult RAM/VRAM.
+
+
+Dicționarul personalizat 
+------------
+
+Cuvintele selectate se salveaza in custom_dictionary.txt
+
+Acesta permite adăugarea manuală a perechilor de cuvinte fără diacritice/cu diacritice, care vor fi folosite ulterior la corectarea textului.
+
+- Ctrl+Alt+Q pe un cuvânt selectat: deschide formularul „Adaugă cuvânt în DEX” și pune automat selecția în câmpul „Cuvânt FĂRĂ diacritice”. Este acelasi lucru cu apasarea butonului "Adaugare cuvant in Dex"
+
+
+Instalare Tamplate Word
+------------------
+Codul visual basic care contine template este: SetupEbookTools_v5.bas si il puteti modifica dupa cum doriti.
+
+
+Pasul 1: Alt+F11 - File - Import File - SetupEbookTools_v5.bas - Run - Run Macro (F5)
+Pasul 2: Alt+F8 - Alegi Install_2 - Run 
+
+observatie: Foloseste Alt+F8 daca vrei sa rulezi din nou instalarea unui anumit fisier .bas deja instalat
+
+
+Adauga iconita in meniul word. Aceasta iconita reprezinta un buton shortcut care deschide formularul, alternativa pentru tasta: Ctrl+Shift+F10
+
+1. File -> Options
+2. Quick Access Toolbar
+3. Selecteaza Macros din combo "Choos commands from"
+4. Add
+
+Iconița se schimbă manual tot din settings:
+
+1. File -> Options
+2. Quick Access Toolbar
+3. În lista din dreapta, selectează macro-ul tău ...EbookTools_Deschide
+4. Apasă Modify...
+5. Alege altă iconiță
+6. La Display name, pune ceva scurt, de exemplu EbookTools
+7. OK -> OK
+
+Asta schimbă iconița și tooltip-ul/numele butonului din QAT. Word nu permite iconițe custom moderne acolo foarte flexibil, dar lista din Modify... e cea sigură.

@@ -1,0 +1,9 @@
+﻿EbookTools v5 - Raport corectare LLM local (Ollama)
+Data: 2026-04-25 10:53:55
+Document: G:\De pus pe FTP 2\Template ebook ro ri dot\V 2026 verson 2\Testare fisier.docx
+Model: qwen2.5:7b-instruct
+Endpoint: http://localhost:11434
+
+Total paragrafe: 7
+Paragrafe corectate: 0
+Paragrafe sarite: 5

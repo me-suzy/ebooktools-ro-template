@@ -1,0 +1,54 @@
+Acum înțeleg problema. Ce vezi tu în imagine este fereastra Microsoft Store Add-ins — pentru add-ins comerciale din Office Store, complet diferit de ce am încercat noi.
+
+Adevărul despre Word modern (Microsoft 365): Microsoft a eliminat suportul pentru `CommandBars` personalizate în Ribbon. Codul anterior creează bara, dar Word-ul nou pur și simplu NU o mai afișează nicăieri vizibil. E o limitare reală a versiunii tale de Word.
+
+Soluția cea mai simplă și sigură: Quick Access Toolbar (QAT) — bara mică din colțul stânga-sus, lângă AutoSave/Save. Acolo butonul va apărea SIGUR și se vede tot timpul.
+
+Pași (totul manual prin Word, fără VBA pentru plasare):
+
+Mai întâi, păstrează doar macro-ul propriu-zis. Șterge tot codul vechi din Module1 și pune doar atât:
+
+```vba
+Sub Bebe()
+    Dim mesaje(1 To 5) As String
+    mesaje(1) = "Salut, Bebe! Ai apăsat butonul magic!"
+    mesaje(2) = "Bebe spune: să ai o zi minunată!"
+    mesaje(3) = "Felicitări! Butonul Bebe funcționează perfect."
+    mesaje(4) = "Bebe îți trimite un zâmbet!"
+    mesaje(5) = "Click reușit! Bebe este mândru de tine."
+    
+    Randomize
+    Dim n As Integer
+    n = Int((5 * Rnd) + 1)
+    
+    MsgBox mesaje(n), vbInformation, "Butonul Bebe"
+    
+    Selection.TypeText Text:="Bebe a fost aici la " & Format(Now, "dd.mm.yyyy hh:nn:ss") & vbCrLf
+End Sub
+
+Sub StergeBaraVeche()
+    On Error Resume Next
+    Application.CommandBars("Bara Bebe").Delete
+    NormalTemplate.Save
+    On Error GoTo 0
+End Sub
+```
+
+Rulează `StergeBaraVeche` o dată (F5) ca să cureți bara invizibilă creată anterior. Salvează cu `Ctrl+S` în Normal.
+
+Apoi, adaugă butonul Bebe în Quick Access Toolbar:
+
+1. În Word, dă click pe `File` → `Options` (sau `Opțiuni`).
+2. În stânga, alege `Quick Access Toolbar` (sau `Bară de instrumente Acces rapid`).
+3. La „Choose commands from" (sus, dropdown), schimbă de la `Popular Commands` la `Macros`.
+4. În lista din stânga vei vedea `Normal.NewMacros.Bebe` (sau `Project.Module1.Bebe`). Selectează-l.
+5. La „Customize Quick Access Toolbar" (dropdown sus-dreapta), alege `For all documents (default)` — ca să apară mereu.
+6. Apasă butonul `Add >>` din mijloc — macro-ul se mută în lista din dreapta.
+7. (Opțional, recomandat) Cu Bebe selectat în dreapta, click pe `Modify...` jos → alege o iconiță drăguță (inimioară, stea, față zâmbitoare) și schimbă „Display name" în `Bebe`. OK.
+8. Click OK ca să închizi Options.
+
+Gata! Butonul Bebe apare acum sus, lângă AutoSave/Save, vizibil tot timpul, în orice document. Click pe el = mesaj surpriză + text inserat în document.
+
+Dacă vrei totuși un buton MARE în Ribbon (în Home sau tab nou „Bebe"):
+
+Asta necesită Custom UI XML — descarci gratuit „Office RibbonX Editor" de pe GitHub, deschizi `Normal.dotm`, lipești un XML, salvezi. Spune-mi dacă mergi pe varianta asta și îți fac XML-ul plus pașii exacți.

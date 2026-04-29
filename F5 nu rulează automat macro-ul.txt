@@ -1,0 +1,28 @@
+Aceasta este o situație foarte frecventă în editorul VBA. **F5 nu rulează automat macro-ul `Install`**, ci execută procedura în care se află **cursorul textului** în acel moment. Dacă cursorul era în `GetMainCode()` sau într-o funcție privată, F5 nu face nimic sau dă eroare.
+
+Iată cum rulezi instalatorul **100% sigur**:
+
+### 🔹 Metoda recomandată (funcționează mereu)
+1. În Word, apasă `Alt + F8`
+2. Se va deschide fereastra **Macro**.
+3. În listă, caută și selectează `Install`
+4. Apasă butonul **Run** (sau dublu-click pe nume)
+
+### 🔹 Dacă vrei să folosești F5 din editorul VBA
+1. Dă **click exact pe linia** `Public Sub Install()` (cursorul trebuie să clipească oriunde între `Public Sub Install()` și `End Sub`)
+2. Abia apoi apasă `F5` (sau butonul verde ▶ din bara de sus a VBA Editor)
+
+### ⚠️ Dacă tot nu apare în listă sau nu rulează:
+| Problemă posibilă | Soluție |
+|-------------------|---------|
+| **Eroare de compilare ascunsă** | În VBA Editor, mergi la `Debug` → `Compile VBAProject`. Dacă apare vreo eroare, o rezolvăm înainte. Fără compile curat, macro-urile nu se încarcă. |
+| **Fișier salvat ca `.docx`** | Word blochează execuția macro-urilor persistente în `.docx`. Salvează fișierul curent ca `EbookTools_Installer.docm` (`File → Save As → Word Macro-Enabled Document`). |
+| **Trust Center resetat** | `File → Options → Trust Center → Trust Center Settings → Macro Settings` → alege `Enable VBA macros` (temporar) și bifează `Trust access to the VBA project object model`. |
+| **Numele modulului conflict** | Asigură-te că modulul se numește `Module1` (sau altceva, dar nu `Install`). Numele modulului nu trebuie să coincidă cu numele subrutinei. |
+
+### ✅ Ce se va întâmpla când rulează corect:
+- Vei vedea un `MsgBox` cu mesajul `"EbookTools v4 — Installer"` și butoanele `Yes/No`
+- Dacă apeși `Yes`, scriptul va genera automat `EbookTools_v4.dotm` în `%APPDATA%\Microsoft\Templates\`
+- La final, vei primi confirmarea `"INSTALARE REUȘITĂ!"`
+
+Dacă `Alt+F8` arată lista goală sau primești vreo eroare specifică la `Compile`, lipește aici mesajul exact și îți dau fix linia care trebuie ajustată. Sunt aici până rulează perfect. 🔧

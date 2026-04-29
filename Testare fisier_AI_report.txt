@@ -1,0 +1,31 @@
+﻿EbookTools v5 - Raport AI (LanguageTool)
+
+Total observatii: 7
+
+0001. S-a găsit o posibilă greșeală de ortografie
+    Fragment: " & frag & " 
+    Sugestie: craniului
+
+0002. S-a găsit o posibilă greșeală de ortografie
+    Fragment: " & frag & " 
+    Sugestie: cervical
+
+0003. S-a găsit o posibilă greșeală de ortografie
+    Fragment: " & frag & " 
+    Sugestie: afișata
+
+0004. Unpaired symbol: '”' seems to be missing
+    Fragment: " & frag & " 
+
+0005. S-a găsit o posibilă greșeală de ortografie
+    Fragment: " & frag & " 
+    Sugestie: aibă
+
+0006. S-a găsit o posibilă greșeală de ortografie
+    Fragment: " & frag & " 
+    Sugestie: cervicala
+
+0007. S-a găsit o posibilă greșeală de ortografie
+    Fragment: " & frag & " 
+    Sugestie: Ințelepciunea
+
