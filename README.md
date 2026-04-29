@@ -2,6 +2,8 @@
 
 EbookTools RO este un toolkit pentru Microsoft Word care accelereaza corectarea textelor OCR in limba romana. Proiectul livreaza un template `.dotm` cu interfata grafica, macro-uri VBA pentru curatare/finalizare document, integrare AI locala (Ollama/Qwen), plus scripturi auxiliare pentru instalare si mentenanta.
 
+![EbookTools v7 template screenshot](Cover.png)
+
 ## Functionalitati principale
 
 - Curatare artefacte OCR si caractere invizibile.
